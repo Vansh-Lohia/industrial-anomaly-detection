@@ -1,0 +1,30 @@
+[project]
+name = "industrial-anomaly-detection"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Vansh Lohia", email = "vanshlohia2007@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jupyterlab>=4.7.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "pyyaml>=6.0.5",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+    "tensorboard>=2.22.0",
+    "torch>=2.16.0",
+    "tqdm>=4.70.2",
+]
+
+[project.scripts]
+industrial-anomaly-detection = "industrial_anomaly_detection:main"
+
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14.0"]
+build-backend = "uv_build"
