@@ -6,7 +6,7 @@ from torchvision import transforms
 from torchvision.transforms import InterpolationMode
 from PIL import Image
 
-class MvTechDataset(Dataset):
+class MVTecDataset(Dataset):
 
     def __init__(self, root="data/mvtec", category="metal_nut", split="train", image_size=256):
         super().__init__()
