@@ -8,7 +8,7 @@ from PIL import Image
 
 class MVTecDataset(Dataset):
 
-    def __init__(self, root="data/mvtec", category="metal_nut", split="train", image_size=256):
+    def __init__(self, root, category="metal_nut", split="train", image_size=256):
         super().__init__()
         self.root = Path(root)
         self.category = category
@@ -29,7 +29,7 @@ class MVTecDataset(Dataset):
                 continue
             defect_type = defect_dir.name
 
-            if split == 'train':
+            if split == 'train' and defect_type != "good":
                 continue
             label = 0 if defect_type=='good' else 1
 
@@ -38,9 +38,8 @@ class MVTecDataset(Dataset):
                     mask_path = None
                 else:
                     mask_path = self.category_path / "ground_truth" / defect_type / f"{image_path.stem}_mask.png"
-
-                if not mask_path.is_file():
-                    raise FileNotFoundError(mask_path)
+                    if not mask_path.is_file():
+                        raise FileNotFoundError(mask_path)
 
                 self.samples.append({
                     "image_path": image_path,
@@ -67,7 +66,7 @@ class MVTecDataset(Dataset):
         sample = self.samples[index]
         #transform image
         with Image.open(sample["image_path"]) as img:
-            image = img.convert('RBG')
+            image = img.convert('RGB')
         image = self.image_transform(image)
         #transform mask
         if sample["mask_path"] is None:
